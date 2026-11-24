@@ -61,6 +61,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year') || document.querySelector('.year');
   if (yearEl) yearEl.textContent = year;
 
+  // Theme toggle (day / night)
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('vxd-theme-v2');
+  if (savedTheme) root.dataset.theme = savedTheme;
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isLight = root.dataset.theme === 'light';
+      const next = isLight ? 'dark' : 'light';
+      root.dataset.theme = next;
+      localStorage.setItem('vxd-theme-v2', next);
+    });
+  }
+
+  // Hero typewriter
+  const typewriter = document.getElementById('typewriter');
+  if (typewriter) {
+    const phrases = [
+      'Engineering at Heart.',
+      'Innovation at Core.',
+      'Excellence in Execution.',
+      'Future-Ready by Design.'
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const typeTick = () => {
+      const phrase = phrases[phraseIndex];
+      charIndex += deleting ? -1 : 1;
+      typewriter.textContent = phrase.slice(0, charIndex);
+      let delay = deleting ? 45 : 95;
+      if (!deleting && charIndex === phrase.length) {
+        delay = 1800;
+        deleting = true;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 450;
+      }
+      setTimeout(typeTick, delay);
+    };
+    typeTick();
+  }
+
   // Contact form (frontend only — demo submit)
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');

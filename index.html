@@ -1,53 +1,23 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VisionXD Digital — Engineering the Future of Enterprises</title>
-  <meta name="description" content="VisionXD Digital — an engineering-led technology company building enterprise software, AI-powered solutions and digital products." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" type="image/png" href="assets/VXD_logo_-removebg-preview.png" />
-</head>
-<body>
-
-  <!-- ===== NAVBAR ===== -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="logo">
-        <img src="assets/VXD_logo_-removebg-preview.png" alt="VisionXD Digital Logo" class="logo-img" />
-      </a>
-            <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="about.html">About</a>
-        <a href="industries.html">Industries</a>
-        <a href="solutions.html">Solutions</a>
-        <a href="technology.html">Technology</a>
-        <a href="blog.html">Blog</a>
-        <a href="careers.html">Careers</a>
-        <a href="contact.html" class="btn btn-primary nav-cta">Contact Us</a>
-      </nav>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
+  <meta name="description" content="
   <!-- ===== HERO ===== -->
-  <section class="hero" id="home">
+  <section class="hero image-stream" id="home" data-images="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=500&amp;q=60,https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=500&amp;q=60,https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=500&amp;q=60,https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&amp;fit=crop&amp;w=500&amp;q=60,https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=500&amp;q=60,https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=500&amp;q=60" data-cards="9" data-speed="20" data-axis="55">
     <div class="hero-bg"></div>
     <div class="container hero-content">
       <span class="hero-tag">Engineering the Future of Enterprises</span>
-      <h1>Business in Mind.<br /><span class="gradient-text">Engineering at Heart.</span></h1>
+      <h1>Business in Mind.<br /><span class="gradient-text typewriter" id="typewriter"></span></h1>
       <p class="hero-sub">
         We engineer technology that solves real business challenges — enterprise software,
         AI-powered platforms, and digital products built for measurable impact.
       </p>
       <div class="hero-actions">
-        <a href="#solutions" class="btn btn-primary">Explore Solutions</a>
-        <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+        <a href="solutions.html" class="btn btn-primary">Explore Solutions</a>
+        <a href="contact.html" class="btn btn-ghost">Let's Talk</a>
       </div>
     </div>
     <div class="hero-scroll" aria-hidden="true"><span></span></div>
@@ -97,8 +67,58 @@
     </div>
   </section>
 
+  <!-- ===== SERVICES ===== -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Our Services</span>
+        <h2>End-to-end engineering capabilities.</h2>
+        <p>From idea to production — we design, build and scale technology that moves your business forward.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <div class="service-icon">&#9670;</div>
+          <h3>Web Development</h3>
+          <p>Enterprise web applications, portals, dashboards and platforms built on modern, scalable architectures.</p>
+          <ul><li>Custom web applications</li><li>SaaS product development</li><li>API design &amp; integration</li></ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">&#9881;</div>
+          <h3>Mobile Applications</h3>
+          <p>Native and cross-platform mobile apps for iOS and Android with offline-first capabilities.</p>
+          <ul><li>iOS &amp; Android apps</li><li>Flutter &amp; React Native</li><li>App store deployment</li></ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">&#9733;</div>
+          <h3>AI &amp; ML Solutions</h3>
+          <p>Practical AI integration — NLP, computer vision, predictive analytics and intelligent automation.</p>
+          <ul><li>LLM-powered features</li><li>Document intelligence</li><li>Predictive analytics</li></ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">&#9729;</div>
+          <h3>Cloud &amp; DevOps</h3>
+          <p>Cloud-native infrastructure, CI/CD pipelines and DevOps practices for reliable, fast delivery.</p>
+          <ul><li>Azure &amp; AWS migration</li><li>CI/CD automation</li><li>Infrastructure as Code</li></ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">&#9998;</div>
+          <h3>UI/UX Design</h3>
+          <p>Research-driven interface design that balances aesthetics, usability and business goals.</p>
+          <ul><li>Product design systems</li><li>Prototyping &amp; testing</li><li>Design-to-code handoff</li></ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">&#9638;</div>
+          <h3>Enterprise Software</h3>
+          <p>ERP, CRM and custom business systems engineered around your operational workflows.</p>
+          <ul><li>ERP &amp; CRM development</li><li>Workflow automation</li><li>Business intelligence</li></ul>
+        </article>
+      </div>
+      <div class="section-more"><a href="services.html" class="btn btn-ghost">View All Services</a></div>
+    </div>
+  </section>
+
   <!-- ===== INDUSTRIES ===== -->
-  <section class="section section-alt" id="industries">
+  <section class="section" id="industries">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-tag">Industries</span>
@@ -112,96 +132,13 @@
         <div class="industry-card reveal"><h3>Finance &amp; ERP</h3><p>Accounting platforms, financial workflows, reporting &amp; analytics.</p></div>
         <div class="industry-card reveal"><h3>Retail</h3><p>Customer experience platforms, digital signage, BI &amp; process automation.</p></div>
         <div class="industry-card reveal"><h3>Manufacturing</h3><p>Production visibility, operational dashboards &amp; manufacturing intelligence.</p></div>
-        <div class="industry-card reveal"><h3>Government</h3><p>Citizen-centric platforms, enterprise portals &amp; data management.</p></div>
-        <div class="industry-card reveal"><h3>Logistics</h3><p>Resource planning, fleet visibility &amp; operational analytics.</p></div>
-        <div class="industry-card reveal"><h3>Hospitality</h3><p>Smart workplaces, digital guest experiences &amp; booking systems.</p></div>
-        <div class="industry-card reveal"><h3>Banking &amp; Finance</h3><p>Secure applications, financial dashboards, compliance &amp; reporting.</p></div>
-        <div class="industry-card reveal"><h3>Engineering</h3><p>Process digitization, data visualization &amp; engineering support systems.</p></div>
-        <div class="industry-card reveal"><h3>Enterprise</h3><p>Workflow automation, business process transformation &amp; digital workplace.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== TECHNOLOGY ===== -->
-  <section class="section" id="tech">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">Technology Ecosystem</span>
-        <h2>Engineering isn't defined by the stack.<br />It's defined by the decisions behind it.</h2>
-        <p>32 platforms across 4 stacks — enterprise-grade platforms, cloud-native architectures, AI frameworks and data ecosystems, chosen for continuous evolution.</p>
-      </div>
-      <div class="tech-stacks">
-        <div class="tech-stack reveal">
-          <h3>Enterprise Platforms <span>8</span></h3>
-          <div class="tech-tags">
-            <span>Microsoft 365</span><span>Teams</span><span>SharePoint</span><span>Power BI</span><span>Exchange</span><span>Google Workspace</span><span>HubSpot</span><span>Adform</span>
-          </div>
-        </div>
-        <div class="tech-stack reveal">
-          <h3>Cloud &amp; AI Platforms <span>8</span></h3>
-          <div class="tech-tags">
-            <span>Azure</span><span>AWS</span><span>Google Cloud</span><span>Oracle Cloud</span><span>Claude</span><span>OpenAI</span><span>Gemini</span><span>GitHub Copilot</span>
-          </div>
-        </div>
-        <div class="tech-stack reveal">
-          <h3>Application Engineering <span>8</span></h3>
-          <div class="tech-tags">
-            <span>React</span><span>.NET</span><span>Angular</span><span>Node.js</span><span>Flutter</span><span>Python</span><span>Java</span><span>C++</span>
-          </div>
-        </div>
-        <div class="tech-stack reveal">
-          <h3>Data &amp; Analytics <span>8</span></h3>
-          <div class="tech-tags">
-            <span>MySQL</span><span>MongoDB</span><span>Oracle DB</span><span>Cosmos DB</span><span>PostgreSQL</span><span>SQL Server</span><span>Pinecone</span><span>Elasticsearch</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SOLUTIONS ===== -->
-  <section class="section section-alt" id="solutions">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">Products &amp; Solutions</span>
-        <h2>Where business challenges become engineering solutions.</h2>
-        <p>The most valuable solutions aren't built from templates — they're engineered around business realities.</p>
-      </div>
-      <div class="solution-grid">
-        <article class="solution-card reveal">
-          <span class="solution-num">01</span>
-          <h3>Competency Management System</h3>
-          <p>A centralized platform for competency management, performance assessment, compliance monitoring and reporting.</p>
-          <ul><li>Competency framework management</li><li>Performance assessment</li><li>Compliance &amp; inspection readiness</li><li>Reporting &amp; decision intelligence</li></ul>
-          <a href="#contact" class="solution-link">Explore Solution &rarr;</a>
-        </article>
-        <article class="solution-card reveal">
-          <span class="solution-num">02</span>
-          <h3>Intelligent Digital Display Solutions</h3>
-          <p>Enterprise-grade digital signage and display platforms for workplaces, campuses and public spaces.</p>
-          <ul><li>Content management</li><li>Remote device control</li><li>Scheduling &amp; playlists</li><li>Analytics &amp; reporting</li></ul>
-          <a href="#contact" class="solution-link">Explore Solution &rarr;</a>
-        </article>
-        <article class="solution-card reveal">
-          <span class="solution-num">03</span>
-          <h3>Enterprise Engagement &amp; Gamification</h3>
-          <p>Platforms that drive employee engagement, learning adoption and performance through gamified experiences.</p>
-          <ul><li>Badges &amp; leaderboards</li><li>Learning paths</li><li>Rewards engine</li><li>Engagement analytics</li></ul>
-          <a href="#contact" class="solution-link">Explore Solution &rarr;</a>
-        </article>
-        <article class="solution-card reveal">
-          <span class="solution-num">04</span>
-          <h3>AI-Powered Compliance Platform</h3>
-          <p>AI-driven compliance monitoring, audit readiness and regulatory reporting for regulated industries.</p>
-          <ul><li>AI document analysis</li><li>Audit trail automation</li><li>Regulatory mapping</li><li>Real-time alerts</li></ul>
-          <a href="#contact" class="solution-link">Explore Solution &rarr;</a>
-        </article>
-      </div>
+      <div class="section-more"><a href="industries.html" class="btn btn-ghost">View All Industries</a></div>
     </div>
   </section>
 
   <!-- ===== CLIENTS ===== -->
-  <section class="section" id="clients">
+  <section class="section section-alt" id="clients">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-tag">Clients</span>
@@ -209,109 +146,103 @@
         <p>Shipping lines, manufacturers, hospitals, banks and government departments — engagements across industries and countries.</p>
       </div>
       <div class="client-strip reveal">
-        <div class="client-logo">Client Logo</div>
-        <div class="client-logo">Client Logo</div>
-        <div class="client-logo">Client Logo</div>
-        <div class="client-logo">Client Logo</div>
-        <div class="client-logo">Client Logo</div>
-        <div class="client-logo">Client Logo</div>
+        <div class="client-logo"><img src="assets/vraiiat.png" alt="vraiiat"></div>
+        <div class="client-logo"><img src="assets/Ai%20sidra.png" alt="AI Sidra"></div>
+        <div class="client-logo"><img src="assets/baba%20electronis%20.png" alt="Baba elecctronic"></div>
+        <div class="client-logo"><img src="assets/begum.png" alt="begum"></div>
+        <div class="client-logo"><img src="assets/Biz%20.png" alt="biz"></div>
+        <div class="client-logo"><img src="assets/KraftX.png" alt="kraftx"></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== TEAM ===== -->
-  <section class="section section-alt" id="team">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">Leadership</span>
-        <h2>The minds behind VisionXD.</h2>
-        <p>Leadership that brings together business vision, engineering excellence, and decades of industry expertise.</p>
-      </div>
-      <div class="team-grid">
-        <div class="team-card reveal">
-          <div class="team-avatar">AP</div>
-          <h3>DEMO</h3>
-          <span class="team-role">Founder Director &amp; CTO</span>
-          <p>Drives technology strategy, product architecture, research, and engineering excellence.</p>
-        </div>
-        <div class="team-card reveal">
-          <div class="team-avatar">MG</div>
-          <h3>VXD</h3>
-          <span class="team-role">Founder Director &amp; CEO</span>
-          <p>Provides strategic vision, leading product innovation, business growth, and direction.</p>
-        </div>
-        <div class="team-card reveal">
-          <div class="team-avatar">VXD</div>
-          <h3>AD</h3>
-          <span class="team-role">Founder Director &amp; DEMO</span>
-          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptates, ducimus?.</p>
-        </div>
-        <div class="team-card reveal">
-          <div class="team-avatar">DM</div>
-          <h3>Demo</h3>
-          <span class="team-role">Executive</span>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem quasi eveniet minima, distinctio aspernatur atque beatae neque cupiditate, accusantium veniam consectetur illum deserunt vero quod mollitia quidem dolorum laborum ipsam.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA / CONTACT ===== -->
-  <section class="cta" id="contact">
+  <!-- ===== CTA ===== -->
+  <section class="cta">
     <div class="container cta-inner reveal">
-      <h2>Let's engineer what's next.</h2>
+      <h2>Have a project in mind?</h2>
       <p>Tell us about your business challenge — we'll show you how engineering can solve it.</p>
-      <form class="contact-form" id="contactForm">
-        <div class="form-row">
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Work Email" required />
-        </div>
-        <div class="form-row">
-          <input type="text" name="company" placeholder="Company" />
-          <input type="text" name="service" placeholder="Service Interested In" />
-        </div>
-        <textarea name="message" rows="4" placeholder="Tell us about your project or challenge..."></textarea>
-        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-        <p class="form-status" id="formStatus"></p>
-      </form>
+      <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
     </div>
   </section>
+" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="assets/vision website.png" />
+</head>
+<body>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/vision website.png" alt="VisionXD Digital Logo" class="logo-img" style="width: 150px; height: auto; object-fit: contain;">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="industries.html">Industries</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="btn btn-primary nav-cta">Contact Us</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle day/night theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+VisionXD Digital — an engineering-led technology company building enterprise software, AI-powered solutions and digital products.
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/VXD_logo_-removebg-preview.png" alt="VisionXD Digital" class="footer-logo" />
+        <img src="assets/vision website.png" alt="VisionXD Digital" class="footer-logo" style="width: 150px; height: auto; object-fit: contain;">
         <p>Engineering-led technology company building enterprise software, AI-powered solutions and digital products.</p>
+        <div class="social-links footer-social">
+          <a href="https://in.linkedin.com/company/visionxdigitalofficial" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://www.instagram.com/vision.x.digital/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a>
+          <a href="https://www.facebook.com/p/VisionX-Digital-61580151641190/" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://twitter.com/visionxdigital" target="_blank" rel="noopener" class="social-icon" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+          <a href="https://wa.me/917529988962" target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+        </div>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
-        <a href="#about">About Us</a>
-        <a href="#team">Leadership</a>
-        <a href="#clients">Clients</a>
-        <a href="careers.html">Careers</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="industries.html">Industries</a>
         <a href="blog.html">Blog</a>
+        <a href="careers.html">Careers</a>
       </div>
       <div class="footer-col">
         <h4>Solutions</h4>
-        <a href="#solutions">Competency Management</a>
-        <a href="#solutions">Digital Displays</a>
-        <a href="#solutions">Gamification</a>
-        <a href="#solutions">AI Compliance</a>
+        <a href="solutions.html">Competency Management</a>
+        <a href="solutions.html">Digital Displays</a>
+        <a href="solutions.html">Gamification</a>
+        <a href="solutions.html">AI Compliance</a>
+        <a href="technology.html">Technology</a>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
-        <a href="mailto:hello@visionxdigital.com">hello@visionxdigital.com</a>
+        <a href="mailto:info@visionxdigital.in">info@visionxdigital.in</a>
         <a href="contact.html">Request a Demo</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; <span id="year"></span> VisionXD Digital. All rights reserved.</p>
+      <p>&copy; <span class="year"></span> VisionXD Digital. All rights reserved.</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/liquid-nav.js"></script>
+  <script src="js/image-stream.js"></script>
 </body>
 </html>
