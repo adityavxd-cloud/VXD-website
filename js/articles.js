@@ -90,7 +90,7 @@ const ARTICLES = [
     slug: "engineering-at-heart",
     tag: "Culture",
     date: "Jun 2026",
-    title: "What "Engineering at Heart" Actually Means at VisionXD",
+    title: 'What "Engineering at Heart" Actually Means at VisionXD',
     excerpt: "Business in mind, engineering at heart — our culture, our principles, and how we build teams that ship.",
     content: `
       <p>"Business in mind, engineering at heart" isn't a slogan — it's a decision framework. It means every technical choice is evaluated against business outcomes, and every business promise is backed by engineering rigor.</p>

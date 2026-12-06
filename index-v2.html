@@ -1,10 +1,25 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VisionXD Digital — Engineering the Future of Enterprises</title>
   <meta name="description" content="VisionXD Digital — an engineering-led technology company building enterprise software, AI-powered solutions and digital products." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "VisionXD Digital",
+      "description": "An engineering-led technology company building enterprise software, AI-powered solutions and digital products.",
+      "email": "info@visionxdigital.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/visionxdigitalofficial",
+        "https://www.instagram.com/vision.x.digital/",
+        "https://www.facebook.com/p/VisionX-Digital-61580151641190/",
+        "https://twitter.com/visionxdigital"
+      ]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,6 +27,8 @@
   <link rel="icon" type="image/png" href="assets/vision website.png" />
 </head>
 <body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ===== NAVBAR ===== -->
   <header class="navbar" id="navbar">
@@ -28,12 +45,17 @@
         <a href="blog.html">Blog</a>
         <a href="contact.html" class="btn btn-primary nav-cta">Contact Us</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle day/night theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
+  <main id="main-content">
   <!-- ===== HERO ===== -->
   <section class="hero" id="home">
     <div class="container hero-grid">
@@ -51,7 +73,7 @@
       </div>
       <div class="hero-visual">
         <div class="hero-card">
-          <h4>Platform Overview</h4>
+          <h2>Platform Overview</h2>
           <div class="mini-stat"><span class="label">Enterprise Platforms</span><span class="value">8</span></div>
           <div class="mini-stat"><span class="label">Cloud &amp; AI Platforms</span><span class="value">8</span></div>
           <div class="mini-stat"><span class="label">Application Engineering</span><span class="value">8</span></div>
@@ -272,14 +294,14 @@
       <p>Tell us about your business challenge — we'll show you how engineering can solve it.</p>
       <form class="contact-form" id="contactForm">
         <div class="form-row">
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Work Email" required />
+          <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required />
+          <input type="email" name="email" placeholder="Work Email" aria-label="Work email" required />
         </div>
         <div class="form-row">
-          <input type="text" name="company" placeholder="Company" />
-          <input type="text" name="service" placeholder="Service Interested In" />
+          <input type="text" name="company" placeholder="Company" aria-label="Company" />
+          <input type="text" name="service" placeholder="Service Interested In" aria-label="Service interested in" />
         </div>
-        <textarea name="message" rows="4" placeholder="Tell us about your project or challenge..."></textarea>
+        <textarea name="message" rows="4" placeholder="Tell us about your project or challenge..." aria-label="Tell us about your project or challenge"></textarea>
         <button type="submit" class="btn btn-primary btn-block">Send Message</button>
         <p class="form-status" id="formStatus"></p>
       </form>
@@ -287,6 +309,7 @@
   </section>
 
   <!-- ===== FOOTER ===== -->
+  </main>
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">

@@ -12,16 +12,39 @@ document.addEventListener('DOMContentLoaded', () => {
   // Mobile menu
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('open');
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('open');
+  if (hamburger && navLinks) {
+    const mobileNav = window.matchMedia('(max-width: 900px)');
+    const setMenuOpen = (open, focus = false) => {
+      const isOpen = mobileNav.matches && open;
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-controls', navLinks.id);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      navLinks.classList.toggle('open', isOpen);
+      navLinks.inert = mobileNav.matches && !isOpen;
+      if (mobileNav.matches) navLinks.setAttribute('aria-hidden', String(!isOpen));
+      else navLinks.removeAttribute('aria-hidden');
+      if (focus && isOpen) {
+        const firstLink = navLinks.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    };
+
+    setMenuOpen(false);
+    hamburger.addEventListener('click', () => {
+      const isOpen = !navLinks.classList.contains('open');
+      setMenuOpen(isOpen, isOpen);
     });
-  });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenuOpen(false);
+        hamburger.focus();
+      }
+    });
+    mobileNav.addEventListener('change', () => setMenuOpen(false));
+  }
 
   // Scroll reveal animations
   const revealEls = document.querySelectorAll('.reveal');
@@ -67,10 +90,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('vxd-theme-v2');
   if (savedTheme) root.dataset.theme = savedTheme;
   if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
     themeToggle.addEventListener('click', () => {
       const isLight = root.dataset.theme === 'light';
       const next = isLight ? 'dark' : 'light';
       root.dataset.theme = next;
+      themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
       localStorage.setItem('vxd-theme-v2', next);
     });
   }

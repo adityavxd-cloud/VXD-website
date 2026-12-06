@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us — VisionXD Digital</title>
+  <meta name="description" content="Contact VisionXD Digital about your business challenge, enterprise software, AI-powered solutions or digital product." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -11,6 +12,8 @@
   <link rel="icon" type="image/png" href="assets/vision website.png" />
 </head>
 <body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ===== NAVBAR ===== -->
   <header class="navbar scrolled" id="navbar">
@@ -37,6 +40,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <section class="page-hero">
     <div class="container">
       <span class="section-tag">Get In Touch</span>
@@ -59,7 +63,7 @@
         </div>
         <div class="contact-item">
           <strong>Address</strong>
-          <span>4th floor, Gaur city, O-432, centre, Gaur City 1, West, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201318</span>
+          <span>12th floor, Gaur city, O-1204, centre, Gaur City 1, West, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201318</span>
         </div>
         <div class="contact-item">
           <strong>Follow Us</strong>
@@ -75,14 +79,14 @@
       <div class="contact-form-wrap reveal">
         <form class="contact-form" id="contactForm">
           <div class="form-row">
-            <input type="text" name="name" placeholder="Your Name" required />
-            <input type="email" name="email" placeholder="Work Email" required />
+            <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required />
+            <input type="email" name="email" placeholder="Work Email" aria-label="Work email" required />
           </div>
           <div class="form-row">
-            <input type="text" name="company" placeholder="Company" />
-            <input type="text" name="service" placeholder="Service Interested In" />
+            <input type="text" name="company" placeholder="Company" aria-label="Company" />
+            <input type="text" name="service" placeholder="Service Interested In" aria-label="Service interested in" />
           </div>
-          <textarea name="message" rows="5" placeholder="Tell us about your project or challenge..."></textarea>
+          <textarea name="message" rows="5" placeholder="Tell us about your project or challenge..." aria-label="Tell us about your project or challenge"></textarea>
           <button type="submit" class="btn btn-primary btn-block">Send Message</button>
           <p class="form-status" id="formStatus"></p>
         </form>
@@ -101,6 +105,7 @@
     </div>
   </section>
 
+  </main>
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">

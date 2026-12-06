@@ -13,6 +13,8 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!-- ===== NAVBAR ===== -->
   <header class="navbar scrolled" id="navbar">
     <div class="container nav-inner">
@@ -38,6 +40,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <section class="page-hero">
     <div class="container">
       <span class="section-tag">Insights</span>
@@ -49,39 +52,39 @@
   <section class="section">
     <div class="container">
       <div class="blog-grid">
-        <article class="blog-card reveal">
+        <article class="blog-card reveal" data-article-url="article.html?id=enterprise-software-fails" tabindex="0" role="link">
           <div class="blog-meta"><span class="blog-tag">Engineering</span><span>Nov 2026</span></div>
-          <h3>Why Enterprise Software Fails — and How Engineering-First Teams Prevent It</h3>
+          <h2><a href="article.html?id=enterprise-software-fails">Why Enterprise Software Fails — and How Engineering-First Teams Prevent It</a></h2>
           <p>Most enterprise projects don't fail because of bad code. They fail because of bad decisions made before a single line was written. Here's what we learned across 70+ engagements.</p>
           <a href="article.html?id=enterprise-software-fails" class="solution-link">Read Article &rarr;</a>
         </article>
-        <article class="blog-card reveal">
+        <article class="blog-card reveal" data-article-url="article.html?id=ai-compliance-monitoring" tabindex="0" role="link">
           <div class="blog-meta"><span class="blog-tag">AI</span><span>Oct 2026</span></div>
-          <h3>AI-Powered Compliance: From Manual Audits to Continuous Monitoring</h3>
+          <h2><a href="article.html?id=ai-compliance-monitoring">AI-Powered Compliance: From Manual Audits to Continuous Monitoring</a></h2>
           <p>Regulated industries spend millions on compliance. AI can turn audit season into a continuous, automated process — if it's engineered around real workflows.</p>
           <a href="article.html?id=ai-compliance-monitoring" class="solution-link">Read Article &rarr;</a>
         </article>
-        <article class="blog-card reveal">
+        <article class="blog-card reveal" data-article-url="article.html?id=digital-products-business-problems" tabindex="0" role="link">
           <div class="blog-meta"><span class="blog-tag">Product</span><span>Sep 2026</span></div>
-          <h3>Building Digital Products That Solve Real Business Problems</h3>
+          <h2><a href="article.html?id=digital-products-business-problems">Building Digital Products That Solve Real Business Problems</a></h2>
           <p>The most valuable solutions aren't built from templates. They're engineered around business realities. A look at our product development philosophy.</p>
           <a href="article.html?id=digital-products-business-problems" class="solution-link">Read Article &rarr;</a>
         </article>
-        <article class="blog-card reveal">
+        <article class="blog-card reveal" data-article-url="article.html?id=choosing-tech-stack" tabindex="0" role="link">
           <div class="blog-meta"><span class="blog-tag">Technology</span><span>Aug 2026</span></div>
-          <h3>Choosing the Right Tech Stack: 32 Platforms Across 4 Ecosystems</h3>
+          <h2><a href="article.html?id=choosing-tech-stack">Choosing the Right Tech Stack: 32 Platforms Across 4 Ecosystems</a></h2>
           <p>Enterprise platforms, cloud-native architectures, AI frameworks and data ecosystems — how we decide which stack fits which problem.</p>
           <a href="article.html?id=choosing-tech-stack" class="solution-link">Read Article &rarr;</a>
         </article>
-        <article class="blog-card reveal">
+        <article class="blog-card reveal" data-article-url="article.html?id=digital-transformation-maritime" tabindex="0" role="link">
           <div class="blog-meta"><span class="blog-tag">Industry</span><span>Jul 2026</span></div>
-          <h3>Digital Transformation in Maritime: Lessons from the High Seas</h3>
+          <h2><a href="article.html?id=digital-transformation-maritime">Digital Transformation in Maritime: Lessons from the High Seas</a></h2>
           <p>From crew competency management to fleet visibility — how technology is reshaping one of the world's oldest industries.</p>
           <a href="article.html?id=digital-transformation-maritime" class="solution-link">Read Article &rarr;</a>
         </article>
-        <article class="blog-card reveal">
+        <article class="blog-card reveal" data-article-url="article.html?id=engineering-at-heart" tabindex="0" role="link">
           <div class="blog-meta"><span class="blog-tag">Culture</span><span>Jun 2026</span></div>
-          <h3>What "Engineering at Heart" Actually Means at VisionXD</h3>
+          <h2><a href="article.html?id=engineering-at-heart">What "Engineering at Heart" Actually Means at VisionXD</a></h2>
           <p>Business in mind, engineering at heart — our culture, our principles, and how we build teams that ship.</p>
           <a href="article.html?id=engineering-at-heart" class="solution-link">Read Article &rarr;</a>
         </article>
@@ -89,6 +92,7 @@
     </div>
   </section>
 
+  </main>
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -134,5 +138,22 @@
 
   <script src="js/main.js"></script>
   <script src="js/liquid-nav.js"></script>
+  <script>
+    document.querySelectorAll('.blog-card[data-article-url]').forEach(function (card) {
+      function openArticle() {
+        window.location.href = card.dataset.articleUrl;
+      }
+
+      card.addEventListener('click', function (event) {
+        if (!event.target.closest('a')) openArticle();
+      });
+      card.addEventListener('keydown', function (event) {
+        if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          openArticle();
+        }
+      });
+    });
+  </script>
 </body>
 </html>

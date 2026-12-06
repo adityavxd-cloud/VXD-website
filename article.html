@@ -13,6 +13,8 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!-- ===== NAVBAR ===== -->
   <header class="navbar scrolled" id="navbar">
     <div class="container nav-inner">
@@ -38,6 +40,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <section class="page-hero">
     <div class="container">
       <span class="section-tag" id="articleTag">Insights</span>
@@ -48,11 +51,15 @@
 
   <section class="section">
     <div class="container">
-      <div class="legal-content" id="articleBody"></div>
+      <figure class="article-featured" id="articleFeaturedFigure" hidden>
+        <img id="articleFeaturedImage" alt="">
+      </figure>
+      <article class="legal-content" id="articleBody"></article>
       <p style="margin-top:40px;"><a href="blog.html" class="back-link">&larr; Back to Blog</a></p>
     </div>
   </section>
 
+  </main>
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -107,17 +114,40 @@
       var titleEl = document.getElementById('articleTitle');
       var tagEl = document.getElementById('articleTag');
       var dateEl = document.getElementById('articleDate');
+      var featuredFigure = document.getElementById('articleFeaturedFigure');
+      var featuredImage = document.getElementById('articleFeaturedImage');
       var bodyEl = document.getElementById('articleBody');
+      var descriptionEl = document.querySelector('meta[name="description"]');
       if (!article) {
         titleEl.textContent = 'Article Not Found';
         bodyEl.innerHTML = '<p>The article you are looking for does not exist.</p><p><a href="blog.html" class="back-link">&larr; Back to Blog</a></p>';
         return;
       }
       document.title = article.title + ' — VisionXD Digital';
+      if (descriptionEl) descriptionEl.content = article.excerpt;
       tagEl.textContent = article.tag;
       titleEl.textContent = article.title;
       dateEl.textContent = article.date;
+      if (article.image) {
+        featuredImage.src = article.image;
+        featuredImage.alt = article.title;
+        featuredFigure.hidden = false;
+      }
       bodyEl.innerHTML = article.content;
+      var articleSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: article.excerpt,
+        articleSection: article.tag,
+        articleBody: bodyEl.textContent.trim(),
+        inLanguage: document.documentElement.lang
+      };
+      if (article.image) articleSchema.image = new URL(article.image, document.baseURI).href;
+      var schemaScript = document.createElement('script');
+      schemaScript.type = 'application/ld+json';
+      schemaScript.textContent = JSON.stringify(articleSchema);
+      document.head.appendChild(schemaScript);
     })();
   </script>
 </body>

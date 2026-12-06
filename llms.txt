@@ -1,0 +1,23 @@
+# VisionXD Digital
+
+> An engineering-led technology company building enterprise software, AI-powered solutions and digital products.
+
+## Main pages
+
+- [Home](index.html)
+- [About VisionXD](about.html)
+- [Services](services.html)
+- [Solutions](solutions.html)
+- [Industries](industries.html)
+- [Portfolio](portfolio.html)
+- [Blog and insights](blog.html)
+- [Contact](contact.html)
+
+## Services
+
+- Web development
+- Mobile applications
+- AI and machine learning solutions
+- Cloud and DevOps
+- UI/UX design
+- Enterprise software

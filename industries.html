@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Industries — VisionXD Digital</title>
+  <meta name="description" content="Explore the industries VisionXD Digital serves and its engineering approach to industry-specific challenges, regulations and operations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -11,6 +12,8 @@
   <link rel="icon" type="image/png" href="assets/vision website.png" />
 </head>
 <body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ===== NAVBAR ===== -->
   <header class="navbar scrolled" id="navbar">
@@ -37,6 +40,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <section class="page-hero">
     <div class="container">
       <span class="section-tag">Industries</span>
@@ -47,19 +51,115 @@
 
   <section class="section">
     <div class="container">
-      <div class="industry-grid">
-        <div class="industry-card reveal"><h3>Maritime &amp; Shipping</h3><p>Crew &amp; competency management, fleet &amp; vessel operations, planned maintenance systems, maritime learning &amp; compliance.</p></div>
-        <div class="industry-card reveal"><h3>Healthcare</h3><p>Healthcare portals, workflow digitization, patient &amp; staff experience, operational intelligence.</p></div>
-        <div class="industry-card reveal"><h3>Education &amp; LMS</h3><p>Learning management systems, competency &amp; assessment, certification management, digital learning experiences.</p></div>
-        <div class="industry-card reveal"><h3>Finance &amp; ERP</h3><p>ERP solutions, accounting platforms, financial workflows, business reporting &amp; analytics.</p></div>
-        <div class="industry-card reveal"><h3>Retail</h3><p>Customer experience platforms, digital signage solutions, business intelligence, retail operations, process automation.</p></div>
-        <div class="industry-card reveal"><h3>Manufacturing</h3><p>Production visibility, operational dashboards, manufacturing intelligence, process automation.</p></div>
-        <div class="industry-card reveal"><h3>Government</h3><p>Citizen-centric platforms, enterprise portals, workflow digitization, data management.</p></div>
-        <div class="industry-card reveal"><h3>Logistics</h3><p>Logistics platforms, resource planning, fleet visibility, operational analytics.</p></div>
-        <div class="industry-card reveal"><h3>Hospitality</h3><p>Smart workplace solutions, digital guest experiences, booking &amp; scheduling, information displays.</p></div>
-        <div class="industry-card reveal"><h3>Banking &amp; Finance</h3><p>Secure business applications, process automation, financial dashboards, compliance &amp; reporting.</p></div>
-        <div class="industry-card reveal"><h3>Engineering</h3><p>Enterprise applications, process digitization, data visualization, engineering support systems.</p></div>
-        <div class="industry-card reveal"><h3>Enterprise</h3><p>Digital workplace solutions, workflow automation, business process transformation.</p></div>
+      <div class="industry-squeeze reveal" id="industrySqueeze" role="region" aria-label="Industries carousel" tabindex="0">
+        <div class="industry-squeeze-controls" aria-label="Carousel controls">
+          <button type="button" class="industry-squeeze-arrow" data-industry-prev aria-label="Previous industry">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 2.6 5.1 7.1h9.1v1.8H5.1l4.5 4.5-1.2 1.2-6-6L1.8 8l.6-.6 6-6 1.2 1.2Z"/></svg>
+          </button>
+          <button type="button" class="industry-squeeze-arrow" data-industry-next aria-label="Next industry">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.4 2.6l4.5 4.5H1.8v1.8h9.1l-4.5 4.5 1.2 1.2 6-6 .6-.6-.6-.6-6-6-1.2 1.2Z"/></svg>
+          </button>
+        </div>
+        <div class="industry-squeeze-panels">
+          <button type="button" class="industry-squeeze-panel is-active" data-industry-index="0" aria-label="Maritime & Shipping" aria-selected="true">
+            <img src="https://images.unsplash.com/photo-1540946485063-a40da27545f8?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Cargo vessel at sea" />
+            <span class="industry-squeeze-label">Maritime &amp; Shipping</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="1" aria-label="Healthcare" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Healthcare professionals working together" />
+            <span class="industry-squeeze-label">Healthcare</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="2" aria-label="Education & LMS" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Students learning together" />
+            <span class="industry-squeeze-label">Education &amp; LMS</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="3" aria-label="Finance & ERP" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Financial data and reporting" />
+            <span class="industry-squeeze-label">Finance &amp; ERP</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="4" aria-label="Retail" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Modern retail store" />
+            <span class="industry-squeeze-label">Retail</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="5" aria-label="Manufacturing" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Advanced manufacturing facility" />
+            <span class="industry-squeeze-label">Manufacturing</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="6" aria-label="Government" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Government institution architecture" />
+            <span class="industry-squeeze-label">Government</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="7" aria-label="Logistics" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Logistics warehouse and transport" />
+            <span class="industry-squeeze-label">Logistics</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="8" aria-label="Hospitality" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Modern hospitality venue" />
+            <span class="industry-squeeze-label">Hospitality</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="9" aria-label="Banking & Finance" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Banking and finance professionals" />
+            <span class="industry-squeeze-label">Banking &amp; Finance</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="10" aria-label="Engineering" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Engineering and industrial work" />
+            <span class="industry-squeeze-label">Engineering</span>
+          </button>
+          <button type="button" class="industry-squeeze-panel" data-industry-index="11" aria-label="Enterprise" aria-selected="false">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Modern enterprise workplace" />
+            <span class="industry-squeeze-label">Enterprise</span>
+          </button>
+        </div>
+        <div class="industry-squeeze-copy" aria-live="polite">
+          <div class="industry-squeeze-item is-active" data-industry-copy="0">
+            <p><strong>Maritime &amp; Shipping.</strong> Crew &amp; competency management, fleet &amp; vessel operations, planned maintenance systems, maritime learning &amp; compliance.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="1">
+            <p><strong>Healthcare.</strong> Healthcare portals, workflow digitization, patient &amp; staff experience, operational intelligence.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="2">
+            <p><strong>Education &amp; LMS.</strong> Learning management systems, competency &amp; assessment, certification management, digital learning experiences.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="3">
+            <p><strong>Finance &amp; ERP.</strong> ERP solutions, accounting platforms, financial workflows, business reporting &amp; analytics.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="4">
+            <p><strong>Retail.</strong> Customer experience platforms, digital signage solutions, business intelligence, retail operations, process automation.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="5">
+            <p><strong>Manufacturing.</strong> Production visibility, operational dashboards, manufacturing intelligence, process automation.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="6">
+            <p><strong>Government.</strong> Citizen-centric platforms, enterprise portals, workflow digitization, data management.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="7">
+            <p><strong>Logistics.</strong> Logistics platforms, resource planning, fleet visibility, operational analytics.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="8">
+            <p><strong>Hospitality.</strong> Smart workplace solutions, digital guest experiences, booking &amp; scheduling, information displays.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="9">
+            <p><strong>Banking &amp; Finance.</strong> Secure business applications, process automation, financial dashboards, compliance &amp; reporting.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="10">
+            <p><strong>Engineering.</strong> Enterprise applications, process digitization, data visualization, engineering support systems.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="industry-squeeze-item" data-industry-copy="11">
+            <p><strong>Enterprise.</strong> Digital workplace solutions, workflow automation, business process transformation.</p>
+            <a href="contact.html">Talk to Us <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -72,6 +172,7 @@
     </div>
   </section>
 
+  </main>
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -117,5 +218,69 @@
 
   <script src="js/main.js"></script>
   <script src="js/liquid-nav.js"></script>
+  <script>
+    (function () {
+      const carousel = document.getElementById('industrySqueeze');
+      if (!carousel) return;
+
+      const panels = Array.from(carousel.querySelectorAll('.industry-squeeze-panel'));
+      const copies = Array.from(carousel.querySelectorAll('.industry-squeeze-item'));
+      const previous = carousel.querySelector('[data-industry-prev]');
+      const next = carousel.querySelector('[data-industry-next]');
+      let activeIndex = 0;
+
+      const wrap = (index) => (index + panels.length) % panels.length;
+
+      function render(index) {
+        activeIndex = wrap(index);
+
+        panels.forEach((panel, panelIndex) => {
+          const isActive = panelIndex === activeIndex;
+          panel.classList.toggle('is-active', isActive);
+          panel.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        copies.forEach((copy, copyIndex) => {
+          copy.classList.toggle('is-active', copyIndex === activeIndex);
+        });
+
+        const visibleCount = window.matchMedia('(max-width: 768px)').matches ? 3 : 7;
+        panels.forEach((panel) => panel.classList.remove('is-visible'));
+        for (let offset = 0; offset < visibleCount; offset += 1) {
+          panels[wrap(activeIndex + offset)].classList.add('is-visible');
+        }
+      }
+
+      function step(direction) {
+        render(activeIndex + direction);
+      }
+
+      previous.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', () => render(Number(panel.dataset.industryIndex)));
+        panel.addEventListener('mouseenter', () => {
+          if (window.matchMedia('(hover: hover)').matches) {
+            render(Number(panel.dataset.industryIndex));
+          }
+        });
+      });
+
+      carousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          step(-1);
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          step(1);
+        }
+      });
+
+      window.addEventListener('resize', () => render(activeIndex));
+      render(0);
+    }());
+  </script>
 </body>
 </html>
