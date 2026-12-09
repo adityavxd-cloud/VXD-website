@@ -573,6 +573,13 @@ body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; }
   background: var(--gradient);
   box-shadow: 0 10px 30px rgba(167,35,58,.35);
 }
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  object-position: center 18%;
+}
 .team-card h3 { font-size: 18px; margin-bottom: 4px; }
 .team-role {
   display: block;
@@ -582,6 +589,289 @@ body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; }
   margin-bottom: 12px;
 }
 .team-card p { color: var(--text-muted); font-size: 13.5px; margin: 0; }
+
+/* ===== Lanyard team rail ===== */
+.lanyard-team {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(167,35,58,.075), transparent 46%),
+    var(--surface);
+  border: 1px solid var(--border);
+  isolation: isolate;
+}
+.lanyard-team::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .35;
+  background-image: radial-gradient(var(--text-muted) .5px, transparent .5px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 45%, transparent 78%);
+  pointer-events: none;
+}
+.lanyard-rail {
+  position: absolute;
+  z-index: 1;
+  left: 3.5%;
+  right: 3.5%;
+  top: 34px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8fafc 0%, #a8afb7 42%, #f2f4f5 62%, #727983 100%);
+  box-shadow: 0 3px 8px rgba(15,23,42,.18), inset 0 1px 1px rgba(255,255,255,.9);
+}
+[data-theme="dark"] .lanyard-rail {
+  background: linear-gradient(180deg, #d7dde3 0%, #747c84 42%, #eef1f3 62%, #555d64 100%);
+}
+.lanyard-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(112px, 1fr));
+  gap: 8px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 18px 82px;
+}
+.lanyard-member {
+  position: relative;
+  height: 310px;
+  min-width: 112px;
+  --strap-length: 86px;
+  --tone: #a7233a;
+  transform-origin: 50% 34px;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.lanyard-member:nth-child(2n) { --strap-length: 100px; }
+.lanyard-member:nth-child(3n) { --strap-length: 76px; }
+.lanyard-member:nth-child(5n) { --strap-length: 112px; }
+.lanyard-member.tone-1 { --tone: #a7233a; }
+.lanyard-member.tone-2 { --tone: #b95d67; }
+.lanyard-member.tone-3 { --tone: #6d7990; }
+.lanyard-member.tone-4 { --tone: #7d9c92; }
+.lanyard-member.tone-5 { --tone: #bc8452; }
+.lanyard-member:hover { transform: translateY(8px) rotate(.3deg); }
+.lanyard-strap {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 7px);
+  top: 7px;
+  width: 14px;
+  height: var(--strap-length);
+  border-radius: 2px 2px 4px 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, color-mix(in srgb, var(--tone) 75%, #111), var(--tone), color-mix(in srgb, var(--tone) 75%, #fff));
+  box-shadow: 3px 2px 5px rgba(15,23,42,.12);
+}
+.lanyard-ring {
+  position: absolute;
+  z-index: 4;
+  left: calc(50% - 9px);
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #adb4ba;
+  border-radius: 50%;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,.25);
+}
+.lanyard-clip {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - 15px);
+  top: calc(var(--strap-length) - 3px);
+  width: 30px;
+  height: 18px;
+  border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(90deg, #7d858d, #eef1f3 45%, #747b82);
+  box-shadow: 0 3px 5px rgba(15,23,42,.22);
+}
+.lanyard-badge {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 62px);
+  top: calc(var(--strap-length) + 13px);
+  width: 124px;
+  height: 192px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  transform: rotateY(-2deg);
+  transition: transform .35s ease;
+}
+.lanyard-badge:hover { transform: translateY(-4px) rotateY(-2deg); }
+.lanyard-badge.is-flipped { transform: rotateY(180deg); }
+.lanyard-badge.is-flipped:hover { transform: translateY(-4px) rotateY(180deg); }
+.lanyard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: 0 14px 28px rgba(15,23,42,.16);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.lanyard-front {
+  padding: 16px 9px 9px;
+  border-top: 6px solid var(--tone);
+}
+.lanyard-photo {
+  display: block;
+  width: 74px;
+  height: 74px;
+  margin: 5px auto 8px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(15,23,42,.18);
+}
+.lanyard-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 50%;
+}
+.lanyard-name,
+.lanyard-back-name {
+  display: block;
+  width: 100%;
+  font-family: "Sora", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lanyard-role,
+.lanyard-back-role {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.25;
+}
+.lanyard-team {
+  --card: var(--surface);
+}
+.lanyard-team span.lanyard-team {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lanyard-back {
+  align-items: flex-start;
+  padding: 24px 11px 10px;
+  text-align: left;
+  border-top: 6px solid var(--tone);
+  transform: rotateY(180deg);
+}
+.lanyard-back-name { font-size: 11px; }
+.lanyard-back-role { font-size: 8px; }
+.lanyard-back-role::before {
+  content: "Position · ";
+  color: var(--text-muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.lanyard-bio {
+  display: block;
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 8.5px;
+  line-height: 1.45;
+}
+.lanyard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: 100%;
+  margin-top: auto;
+}
+.lanyard-tags i {
+  padding: 3px 5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  font-size: 7px;
+  font-style: normal;
+}
+.lanyard-qr {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(15,23,42,.12);
+}
+.lanyard-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #15191e;
+}
+.lanyard-back .lanyard-tags {
+  position: absolute;
+  left: 11px;
+  right: 52px;
+  bottom: 10px;
+  width: auto;
+  margin-top: 0;
+}
+.lanyard-caption {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+.lanyard-caption p { margin: 0; }
+.lanyard-caption p:first-child { font-size: 12px; font-weight: 600; }
+.lanyard-caption p:last-child { margin-top: 3px; color: var(--text-muted); font-size: 10px; }
+
+@media (max-width: 1100px) {
+  .lanyard-team { overflow-x: auto; }
+  .lanyard-row {
+    grid-template-columns: repeat(8, 124px);
+    width: 1036px;
+  }
+}
+@media (max-width: 600px) {
+  .lanyard-team { min-height: 408px; }
+  .lanyard-row { width: 1046px; }
+  .lanyard-caption { position: sticky; left: 0; width: 100%; }
+}
 
 /* ===== CTA / Contact ===== */
 .cta {
@@ -917,6 +1207,11 @@ body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; }
 [data-theme="dark"] .footer { background: #000d18; }
 [data-theme="dark"] .logo-img,
 [data-theme="dark"] .footer-logo { mix-blend-mode: normal; }
+[data-theme="dark"] .logo-img,
+[data-theme="dark"] .footer-logo,
+[data-theme="dark"] .home-footer-logo {
+  content: url("../assets/vision%20website-dark.png");
+}
 [data-theme="dark"] .btn-ghost { background: transparent; }
 
 /* ===== Typewriter ===== */

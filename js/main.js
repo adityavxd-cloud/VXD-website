@@ -79,6 +79,78 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.5 });
   counters.forEach(el => counterObserver.observe(el));
 
+  // Lanyard team cards
+  const lanyardTeam = document.getElementById('lanyardTeam');
+  if (lanyardTeam) {
+    const badges = Array.from(lanyardTeam.querySelectorAll('.lanyard-badge'));
+    let autoplayIndex = 0;
+    let interacted = false;
+
+    badges.forEach((badge, badgeIndex) => {
+      const back = badge.querySelector('.lanyard-back');
+      if (!back || back.querySelector('.lanyard-qr')) return;
+
+      const qr = document.createElement('span');
+      qr.className = 'lanyard-qr';
+      qr.setAttribute('aria-hidden', 'true');
+
+      let seed = (badgeIndex + 1) >>> 0;
+      const nextModule = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const finders = [[0, 0], [14, 0], [0, 14]];
+      let squares = '';
+      for (let row = 0; row < 21; row++) {
+        for (let column = 0; column < 21; column++) {
+          const finder = finders.find(([left, top]) => column >= left && column < left + 7 && row >= top && row < top + 7);
+          let dark;
+          if (finder) {
+            const x = column - finder[0];
+            const y = row - finder[1];
+            dark = Math.max(Math.abs(x - 3), Math.abs(y - 3)) !== 2;
+          } else if (row === 6 || column === 6) {
+            dark = (row + column) % 2 === 0;
+          } else {
+            dark = nextModule() > 0.5;
+          }
+          if (dark) {
+            squares += `<rect x="${column}" y="${row}" width="1" height="1"/>`;
+          }
+        }
+      }
+      qr.innerHTML = `<svg viewBox="-1 -1 23 23" role="presentation"><rect x="-1" y="-1" width="23" height="23" fill="white"/>${squares}</svg>`;
+      back.appendChild(qr);
+    });
+
+    const stopAutoplay = () => {
+      interacted = true;
+    };
+
+    badges.forEach((badge) => {
+      badge.addEventListener('click', () => {
+        stopAutoplay();
+        const isFlipped = badge.classList.toggle('is-flipped');
+        badge.setAttribute('aria-label', `${isFlipped ? 'Show front of' : 'Flip'} ${badge.querySelector('.lanyard-name')?.textContent || 'team member'} badge`);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      stopAutoplay();
+      badges.forEach((badge) => badge.classList.remove('is-flipped'));
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.setInterval(() => {
+        if (interacted || document.hidden) return;
+        badges.forEach((badge) => badge.classList.remove('is-flipped'));
+        badges[autoplayIndex % badges.length].classList.add('is-flipped');
+        autoplayIndex = (autoplayIndex + 1) % badges.length;
+      }, 2800);
+    }
+  }
+
   // Footer year
   const year = new Date().getFullYear();
   const yearEl = document.getElementById('year') || document.querySelector('.year');

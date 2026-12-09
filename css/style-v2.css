@@ -711,6 +711,10 @@ body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; }
   background: rgba(0, 18, 32, 0.85);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
 }
+[data-theme="dark"] .logo-img,
+[data-theme="dark"] .footer-logo {
+  content: url("../assets/vision%20website-dark.png");
+}
 [data-theme="dark"] .hero-visual .hero-card,
 [data-theme="dark"] .hero-badge {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
